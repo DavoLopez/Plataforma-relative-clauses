@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MasterClass: Relative Clauses (Defining & Non-Defining)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Inter & Fira Code) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col md:flex-row antialiased overflow-x-hidden">
+
+<!-- Navigation Sidebar -->
+<aside class="w-full md:w-80 bg-slate-950 border-r border-slate-800 flex flex-col shrink-0">
+    <!-- Platform Header -->
+    <div class="p-6 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg leading-tight tracking-tight text-white">RelativeGrammar</h1>
+                <span class="text-xs font-semibold text-emerald-400 uppercase tracking-widest">Pág. 22 • Edición 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Options -->
+    <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+        <p class="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Estudio y Consulta</p>
+        
+        <button onclick="switchTab('teoria')" id="btn-teoria" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all bg-indigo-600 text-white">
+            <i class="fa-solid fa-book-open w-5 text-center text-base"></i>
+            <span>Explicación & Teoría</span>
+        </button>
+        
+        <button onclick="switchTab('chuleta')" id="btn-chuleta" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+            <i class="fa-solid fa-note-sticky w-5 text-center text-base text-yellow-500"></i>
+            <span>La Chuleta Rápida</span>
+        </button>
+
+        <button onclick="switchTab('visualizador')" id="btn-visualizador" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+            <i class="fa-solid fa-wand-magic-sparkles w-5 text-center text-base text-pink-500"></i>
+            <span>Sandbox Interactivo</span>
+        </button>
+
+        <p class="pt-4 px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Actividades del Libro (Pág 2)</p>
+
+        <button onclick="switchTab('practica-libro')" id="btn-practica-libro" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+            <i class="fa-solid fa-file-signature w-5 text-center text-base text-emerald-400"></i>
+            <span>Libro: Indoor & Spots</span>
+        </button>
+
+        <p class="pt-4 px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Entrenamiento & Evaluación</p>
+
+        <button onclick="switchTab('generador-ia')" id="btn-generador-ia" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+            <i class="fa-solid fa-brain w-5 text-center text-base text-purple-400"></i>
+            <span>Generador por IA (Gemini)</span>
+            <span class="ml-auto text-[10px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded font-bold">LIVE</span>
+        </button>
+
+        <button onclick="switchTab('evaluacion')" id="btn-evaluacion" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100">
+            <i class="fa-solid fa-square-poll-vertical w-5 text-center text-base text-red-400"></i>
+            <span>Examen Evaluativo</span>
+        </button>
+    </nav>
+
+    <!-- User stats & Profile card -->
+    <div class="p-4 border-t border-slate-800 bg-slate-950/50">
+        <div class="bg-slate-900/80 rounded-xl p-3 border border-slate-800/80">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs text-slate-400 font-medium">Progreso General</span>
+                <span id="progress-percentage" class="text-xs font-bold text-indigo-400">0%</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="progress-bar-fill" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
+                <span>XP Ganados: <strong id="user-xp" class="text-white">0</strong></span>
+                <span>Racha: <strong class="text-amber-500"><i class="fa-solid fa-fire"></i> 1 día</strong></span>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- Main content panel -->
+<main class="flex-1 flex flex-col min-h-0 bg-slate-900 overflow-y-auto">
+    <!-- Top info bar -->
+    <header class="bg-slate-950/40 border-b border-slate-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+            <h2 id="active-tab-title" class="text-xl font-bold text-white">Explicación & Teoría</h2>
+            <p id="active-tab-subtitle" class="text-xs text-slate-400">Aprende los fundamentos y diferencias clave del tema 4A.</p>
+        </div>
+        <!-- Quick stats -->
+        <div class="flex items-center gap-3 bg-slate-850 p-1.5 rounded-lg border border-slate-800 text-xs">
+            <div class="px-2.5 py-1 bg-slate-800 rounded text-slate-300 font-semibold">
+                <i class="fa-solid fa-star text-amber-400 mr-1.5"></i>Nivel 1
+            </div>
+            <div class="px-2.5 py-1 bg-indigo-900/30 text-indigo-300 rounded font-semibold border border-indigo-500/10">
+                <i class="fa-solid fa-shield-halved text-indigo-400 mr-1.5"></i>Estudiante Experto
+            </div>
+        </div>
+    </header>
+
+    <!-- Content container -->
+    <div class="p-6 max-w-6xl mx-auto w-full space-y-8 flex-1">
+
+        <!-- Tab 1: Teoría & Explicación -->
+        <section id="tab-teoria" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Relative Pronouns & Adverbs Details -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="px-2.5 py-0.5 text-xs bg-indigo-500/20 text-indigo-400 rounded-full font-bold">TEORÍA 4A</span>
+                            <h3 class="text-lg font-bold text-white">¿Qué es una Cláusula de Relativo?</h3>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed text-sm">
+                            Las cláusulas de relativo nos ayudan a entender mejor a quién, a qué lugar o a qué objeto nos referimos dándonos información adicional sobre ellos. Se colocan justo detrás de la persona o cosa de la que hablamos y empiezan con un <strong class="text-indigo-400">pronombre relativo</strong> (<em>who, which, that, whose, whom</em>) o un <strong class="text-indigo-400">adverbio relativo</strong> (<em>where, when, why</em>).
+                        </p>
+                    </div>
+
+                    <!-- Defining vs Non-Defining Comparison Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Defining Clauses Card -->
+                        <div class="bg-indigo-950/20 border border-indigo-800/30 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">D</span>
+                                    <h4 class="font-bold text-white text-base">Defining Relative Clauses</h4>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-4">
+                                    Identifican de forma <strong>precisa</strong> a la persona o cosa de la que estamos hablando. Si las quitas, la frase pierde su sentido principal.
+                                </p>
+                                <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+                                    <li class="flex gap-2"><i class="fa-regular fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>No llevan comas</strong>.</span></li>
+                                    <li class="flex gap-2"><i class="fa-regular fa-circle-check text-emerald-400 mt-0.5"></i><span>Puedes usar <strong>that</strong> en vez de <em>who</em> o <em>which</em>.</span></li>
+                                    <li class="flex gap-2"><i class="fa-regular fa-circle-check text-emerald-400 mt-0.5"></i><span><strong>Omisión de pronombre:</strong> Se puede omitir si actúa como objeto de la frase. No si es el sujeto.</span></li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                                <span class="text-[10px] font-bold text-indigo-400 uppercase tracking-wider block mb-1">Ejemplo:</span>
+                                <code class="code-font text-xs text-slate-300">Is this the book <span class="text-yellow-400">[which/that]</span> you borrowed?</code>
+                                <p class="text-[10px] text-slate-400 mt-1.5">Aquí podemos omitir el pronombre porque "you" es el sujeto del verbo borrowed (el libro es el objeto).</p>
+                            </div>
+                        </div>
+
+                        <!-- Non-Defining Clauses Card -->
+                        <div class="bg-purple-950/20 border border-purple-800/30 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="w-8 h-8 rounded-lg bg-purple-600 flex items-center justify-center text-white font-bold text-xs">ND</span>
+                                    <h4 class="font-bold text-white text-base">Non-Defining Clauses</h4>
+                                </div>
+                                <p class="text-xs text-slate-400 mb-4">
+                                    Añaden <strong>información extra o de relleno</strong>. Si las eliminamos, la frase principal sigue teniendo todo el sentido por sí sola.
+                                </p>
+                                <ul class="space-y-2.5 text-xs text-slate-300 mb-6">
+                                    <li class="flex gap-2"><i class="fa-regular fa-circle-xmark text-red-400 mt-0.5"></i><span><strong>¡Siempre llevan comas!</strong> Alrededor del bloque extra.</span></li>
+                                    <li class="flex gap-2"><i class="fa-regular fa-circle-xmark text-red-400 mt-0.5"></i><span><strong>NUNCA</strong> se usa <em>that</em>. Solo <em>who, which</em> o <em>whose</em>.</span></li>
+                                    <li class="flex gap-2"><i class="fa-regular fa-circle-xmark text-red-400 mt-0.5"></i><span><strong>NUNCA</strong> se puede omitir el pronombre relativo.</span></li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                                <span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider block mb-1">Ejemplo:</span>
+                                <code class="code-font text-xs text-slate-300">My cousin, <span class="text-pink-400">whose</span> job takes him abroad, can communicate cheaply.</code>
+                                <p class="text-[10px] text-slate-400 mt-1.5">Lleva comas porque es información extra. No se puede omitir "whose".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Cheat Quick Tool inside Theory -->
+                <div class="space-y-6">
+                    <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6">
+                        <h4 class="font-bold text-white text-sm mb-3"><i class="fa-solid fa-lightbulb text-amber-400 mr-2"></i>Regla de Oro de Omisión</h4>
+                        <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-3">
+                            <p>¿Cuándo puedes dejar el pronombre en blanco?</p>
+                            <div class="flex items-center gap-2 p-2 rounded bg-emerald-500/10 border border-emerald-500/20">
+                                <i class="fa-solid fa-check text-emerald-400 shrink-0"></i>
+                                <span><strong>Pronombre + Sujeto:</strong> Sí se omite.<br><span class="text-[10px] text-slate-400">Ej: The book <u>[which]</u> <strong>I</strong> read...</span></span>
+                            </div>
+                            <div class="flex items-center gap-2 p-2 rounded bg-red-500/10 border border-red-500/20">
+                                <i class="fa-solid fa-xmark text-red-400 shrink-0"></i>
+                                <span><strong>Pronombre + Verbo:</strong> NO se puede omitir.<br><span class="text-[10px] text-slate-400">Ej: The man <u>who</u> <strong>works</strong> with me...</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-900/40 to-slate-950 border border-indigo-500/20 rounded-2xl p-6 text-center">
+                        <i class="fa-solid fa-brain text-indigo-400 text-3xl mb-3"></i>
+                        <h4 class="font-bold text-white text-sm mb-1">¿Listo para practicar?</h4>
+                        <p class="text-xs text-slate-400 mb-4">Intenta resolver el ejercicio de la página 2 con nuestra ayuda guiada.</p>
+                        <button onclick="switchTab('practica-libro')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 px-4 rounded-xl text-xs font-semibold transition-all">
+                            Ir a la Práctica de Clase
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: La Chuleta Rápida -->
+        <section id="tab-chuleta" class="hidden space-y-6">
+            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Guía Rápida & Traducciones</h3>
+                        <p class="text-xs text-slate-400">Usa esto para resolver ejercicios rápidamente y memorizar equivalencias.</p>
+                    </div>
+                    <button onclick="copyCheatSheet()" class="bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-semibold py-2 px-4 rounded-xl transition-all border border-slate-700 flex items-center gap-2">
+                        <i class="fa-regular fa-copy"></i> Copiar Chuleta al Portapapeles
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="cheat-sheet-grid">
+                    <!-- Cards representing relative pronouns from user's manual -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-emerald-400 font-bold text-base">Who</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Persona</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Refers to a person (the subject who does the action).</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> que, quien, quienes<br><span class="text-[10px] text-indigo-400">Ex: Police know who stole the necklace.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-emerald-400 font-bold text-base">Which</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Cosa / Animal</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Used for things and animals. Obligatorio en Non-Defining.</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> que, el/la cual, los/las cuales<br><span class="text-[10px] text-indigo-400">Ex: He bought it, which is his favorite.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-amber-400 font-bold text-base">That</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Defining Only</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Refers to person or thing (Only in Defining relative clauses).</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> que<br><span class="text-[10px] text-indigo-400">Ex: The vase that was on my desk.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-pink-400 font-bold text-base">Whose</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Posesión</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Used to show possession (instead of who or which).</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> cuyo, cuya, cuyos, cuyas<br><span class="text-[10px] text-indigo-400">Ex: This is my friend whose dress I wear.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-blue-400 font-bold text-base">Where</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Lugar</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Refers to a place or location context.</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> donde<br><span class="text-[10px] text-indigo-400">Ex: I know the place where you live.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-teal-400 font-bold text-base">When</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Tiempo</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Refers to a time, date or specific moment.</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> cuando<br><span class="text-[10px] text-indigo-400">Ex: I don't know when he will give it back.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-indigo-400 font-bold text-base">Whom</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Objeto Formal</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Refers to the object (the person receiving the action).</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> de/a quien<br><span class="text-[10px] text-indigo-400">Ex: The lady whom I talked about is an officer.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-purple-400 font-bold text-base">Why</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Razón</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Used to refer to the reason or justification.</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> por la que / la cual<br><span class="text-[10px] text-indigo-400">Ex: I don't know the reason why you insulted him.</span></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="code-font text-cyan-400 font-bold text-base">What</span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase font-semibold">Cosas Abstractas</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Used for things, refers to subject or object directly.</p>
+                        <p class="text-[11px] text-slate-300 bg-slate-950/60 p-2 rounded"><strong>Español:</strong> lo que<br><span class="text-[10px] text-indigo-400">Ex: He follows what he says.</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Sandbox Interactivo (Clause Visualizer) -->
+        <section id="tab-visualizador" class="hidden space-y-6">
+            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white mb-2">Simulador de Construcción de Cláusulas</h3>
+                <p class="text-xs text-slate-400 mb-6">Prueba a combinar diferentes elementos para ver cómo cambia la oración y entender visualmente cuándo se usan las comas, pronombres y cuándo es posible omitirlos.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Setup controls -->
+                    <div class="bg-slate-900 p-5 rounded-xl border border-slate-800 space-y-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Configuración de Oración</h4>
+                        
+                        <!-- Clause Type Selector -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-2">Tipo de Cláusula:</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="setSandboxClause('D')" id="sb-clause-D" class="bg-indigo-600 text-white border border-indigo-500 rounded-lg p-3 text-xs font-semibold text-center hover:bg-indigo-500 transition-all">
+                                    Defining (Definitoria)<br><span class="text-[9px] font-normal opacity-70">Identificación esencial</span>
+                                </button>
+                                <button onclick="setSandboxClause('ND')" id="sb-clause-ND" class="bg-slate-800 text-slate-300 border border-slate-700 rounded-lg p-3 text-xs font-semibold text-center hover:bg-slate-700 transition-all">
+                                    Non-Defining<br><span class="text-[9px] font-normal opacity-70">Información extra</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Object/Subject Context Selector -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-2">Sujeto / Contexto del Pronombre:</label>
+                            <select id="sb-context-select" onchange="updateSandbox()" class="w-full bg-slate-950 text-slate-200 border border-slate-700 rounded-lg p-2.5 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="person-as-subject">Persona como SUJETO (who/that + verbo)</option>
+                                <option value="person-as-object">Persona como OBJETO (who/whom/that + sujeto)</option>
+                                <option value="thing-as-subject">Objeto/Cosa como SUJETO (which/that + verbo)</option>
+                                <option value="thing-as-object">Objeto/Cosa como OBJETO (which/that + sujeto)</option>
+                                <option value="possession">Posesión (whose)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Visual feedback screen -->
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Oración Dinámica Generada</h4>
+                            
+                            <!-- Sentence result block -->
+                            <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 code-font text-base leading-relaxed text-slate-100 flex flex-wrap items-center gap-2">
+                                <span id="sb-part1" class="text-slate-300">The book</span>
+                                <span id="sb-comma1" class="text-pink-500 font-bold text-lg hidden">,</span>
+                                <span id="sb-pronoun" class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded font-semibold text-xs transition-all">which</span>
+                                <span id="sb-part2" class="text-slate-300">I read yesterday</span>
+                                <span id="sb-comma2" class="text-pink-500 font-bold text-lg hidden">,</span>
+                                <span id="sb-part3" class="text-slate-300">was amazing.</span>
+                            </div>
+
+                            <!-- Rules and Explanations derived dynamically -->
+                            <div class="mt-6 space-y-3">
+                                <div class="flex items-start gap-3 text-xs">
+                                    <div class="p-1 rounded bg-slate-800 text-slate-400 mt-0.5" id="sb-rule-comma-icon">
+                                        <i class="fa-solid fa-circle-exclamation"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-semibold text-white block">Uso de Comas:</span>
+                                        <p id="sb-rule-comma-text" class="text-slate-400 text-[11px]"></p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3 text-xs">
+                                    <div class="p-1 rounded bg-slate-800 text-slate-400 mt-0.5" id="sb-rule-omit-icon">
+                                        <i class="fa-solid fa-circle-exclamation"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-semibold text-white block">¿Se puede omitir el pronombre?:</span>
+                                        <p id="sb-rule-omit-text" class="text-slate-400 text-[11px]"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-slate-800 text-[10px] text-slate-500">
+                            *Usa este sandbox para construir mentalmente la lógica de los ejercicios difíciles.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Práctica del Libro (Pág 2) -->
+        <section id="tab-practica-libro" class="hidden space-y-8">
+            <div class="bg-slate-950/40 p-6 border border-slate-800 rounded-2xl">
+                <h3 class="text-lg font-bold text-white mb-2">Actividad de la Página 22 (Pág 2)</h3>
+                <p class="text-xs text-slate-400">Rellena el artículo de las tres exhibiciones de arte con los pronombres de relativo correctos, indica si son <strong class="text-indigo-400">Definitorias (D)</strong> o <strong class="text-purple-400">No Definitorias (ND)</strong>, y responde la sección de pronombres omitidos.</p>
+                <div class="mt-4 flex flex-wrap gap-3">
+                    <button onclick="revealAllSolutions()" class="bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 text-xs font-semibold py-1.5 px-3 rounded-lg border border-amber-500/30 transition-all">
+                        <i class="fa-solid fa-eye mr-1.5"></i> Mostrar Soluciones
+                    </button>
+                    <button onclick="resetBookExercise()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold py-1.5 px-3 rounded-lg border border-slate-700 transition-all">
+                        <i class="fa-solid fa-arrows-rotate mr-1.5"></i> Reiniciar
+                    </button>
+                </div>
+            </div>
+
+            <!-- EXERCISE A -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 bg-sky-500/10 text-sky-400 border border-sky-500/20 rounded-lg text-xs font-bold">EXHIBICIÓN A</span>
+                        <h4 class="font-bold text-white text-base">Indoor Rain</h4>
+                    </div>
+                    <span class="text-xs text-slate-400 italic">"Look and touch: Artworks visitors can experience"</span>
+                </div>
+
+                <div class="text-slate-300 text-sm leading-relaxed space-y-4">
+                    <p>
+                        In the Rain Room, 
+                        <!-- Blank 1 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-1" placeholder="1" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-1" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        was designed by Hannes Koch and Florian Ortkrass, over 1,000 litres of water fall from the ceiling every minute. What's even more astonishing is that people 
+                        <!-- Blank 2 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-2" placeholder="2" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-2" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        move through the room remain dry.
+                    </p>
+                    <p>
+                        This experience is possible thanks to special camera software 
+                        <!-- Blank 3 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-3" placeholder="3" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-3" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        senses exactly where each visitor is, 
+                        <!-- Blank 4 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-4" placeholder="4" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-4" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        is quite amazing! The unique artwork has found a home in Sharjah, UAE, 
+                        <!-- Blank 5 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-5" placeholder="5" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <span class="text-[9px] text-slate-500 py-0.5 italic">Adverb</span>
+                        </span>
+                        it is a popular attraction both tourists and locals enjoy.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE B -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-lg text-xs font-bold">EXHIBICIÓN B</span>
+                        <h4 class="font-bold text-white text-base">Jump In</h4>
+                    </div>
+                </div>
+
+                <div class="text-slate-300 text-sm leading-relaxed space-y-4">
+                    <p>
+                        Can you remember the last time 
+                        <!-- Blank 6 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-6" placeholder="6" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-6" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        you did something just for fun? In the centre of London there's a gallery 
+                        <!-- Blank 7 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-7" placeholder="7" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <span class="text-[9px] text-slate-500 py-0.5 italic">Adverb</span>
+                        </span>
+                        an exhibition room was turned into a pool of balls for adults. There were 81,000 white balls, 
+                        <!-- Blank 8 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-8" placeholder="8" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-8" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        gave the room a very elegant look that impressed everyone 
+                        <!-- Blank 9 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-9" placeholder="9" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <span class="text-[9px] text-slate-500 py-0.5 italic">Adverb</span>
+                        </span>
+                        they first walked in.
+                    </p>
+                    <p>
+                        Those 
+                        <!-- Blank 10 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-10" placeholder="10" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-10" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        visited were invited to jump in and play. Many adults enjoyed the opportunity the artwork provided to feel like a child again.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE C -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 bg-pink-500/10 text-pink-400 border border-pink-500/20 rounded-lg text-xs font-bold">EXHIBICIÓN C</span>
+                        <h4 class="font-bold text-white text-base">Room of spots</h4>
+                    </div>
+                </div>
+
+                <div class="text-slate-300 text-sm leading-relaxed space-y-4">
+                    <p>
+                        Yayoi Kusama is a famous Japanese artist, 
+                        <!-- Blank 11 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-11" placeholder="11" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-11" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        work is known for its vivid colours. She has worked with a number of galleries to create places 
+                        <!-- Blank 12 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-12" placeholder="12" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-12" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        visitors create art together. It starts with a white room, 
+                        <!-- Blank 13 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-13" placeholder="13" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-13" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        contains white furniture. Visitors are given brightly-coloured spots 
+                        <!-- Blank 14 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-14" placeholder="14" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <span class="text-[9px] text-slate-500 py-0.5 italic">Conjunction</span>
+                        </span>
+                        they enter the space which they can place on the walls, furniture, ceiling and floor. Over time, the spots 
+                        <!-- Blank 15 -->
+                        <span class="inline-flex flex-col items-center gap-1 mx-1">
+                            <input type="text" id="blank-15" placeholder="15" class="w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                            <select id="type-15" class="text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5">
+                                <option value="">D/ND?</option>
+                                <option value="D">D</option>
+                                <option value="ND">ND</option>
+                            </select>
+                        </span>
+                        people add change the room from plain to colourful.
+                    </p>
+                </div>
+            </div>
+
+            <!-- EXERCISE C (PRONOUNS OMITTED) -->
+            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <h4 class="font-bold text-white text-base border-b border-slate-800 pb-2"><i class="fa-solid fa-circle-minus text-amber-500 mr-2"></i>Sección C: Pronombres Omitidos (Omitted Pronouns)</h4>
+                <p class="text-xs text-slate-400">Escribe el pronombre que se ha omitido en la última frase de cada párrafo de las exhibiciones anteriores:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/80 p-4 border border-slate-800 rounded-xl space-y-2">
+                        <span class="text-xs font-bold text-sky-400">Párrafo A</span>
+                        <p class="text-[10px] text-slate-500 italic">"...attraction both tourists and locals enjoy."</p>
+                        <input type="text" id="omitted-a" placeholder="¿Qué se omitió?" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs font-semibold text-center text-emerald-400 focus:outline-none">
+                    </div>
+                    <div class="bg-slate-900/80 p-4 border border-slate-800 rounded-xl space-y-2">
+                        <span class="text-xs font-bold text-amber-400">Párrafo B</span>
+                        <p class="text-[10px] text-slate-500 italic">"...enjoyed the opportunity the artwork provided..."</p>
+                        <input type="text" id="omitted-b" placeholder="¿Qué se omitió?" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs font-semibold text-center text-emerald-400 focus:outline-none">
+                    </div>
+                    <div class="bg-slate-900/80 p-4 border border-slate-800 rounded-xl space-y-2">
+                        <span class="text-xs font-bold text-pink-400">Párrafo C</span>
+                        <p class="text-[10px] text-slate-500 italic">"...The works of art they create are colourful..."</p>
+                        <input type="text" id="omitted-c" placeholder="¿Qué se omitió?" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-xs font-semibold text-center text-emerald-400 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex justify-end p-4">
+                <button onclick="evaluateBookExercises()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-xl text-sm transition-all shadow-lg shadow-indigo-600/20">
+                    <i class="fa-solid fa-square-check mr-2"></i> Evaluar Práctica
+                </button>
+            </div>
+        </section>
+
+        <!-- Tab 5: Generador por IA (Gemini API Integration) -->
+        <section id="tab-generador-ia" class="hidden space-y-6">
+            <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 rounded-lg bg-purple-600/20 text-purple-400 flex items-center justify-center">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Generador Dinámico de Desafíos con IA</h3>
+                </div>
+                <p class="text-xs text-slate-400 mb-6">Conéctate al modelo de Google Gemini para recibir preguntas aleatorias y explicadas en base a tus debilidades actuales de cláusulas relativas.</p>
+
+                <!-- Configuration panel -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" id="ai-generator-config">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Nivel del Ejercicio:</label>
+                        <select id="ai-difficulty" class="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg p-2.5 text-xs">
+                            <option value="easy">Fácil (B1)</option>
+                            <option value="medium" selected>Intermedio (B2) - Recomendado</option>
+                            <option value="hard">Avanzado (C1) - Reto Superior</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">Enfoque de preguntas:</label>
+                        <select id="ai-focus" class="w-full bg-slate-900 border border-slate-700 text-slate-200 rounded-lg p-2.5 text-xs">
+                            <option value="all">Todo combinado</option>
+                            <option value="omission">Solo reglas de omisión</option>
+                            <option value="commas">Definitoria vs No-Definitoria (Comas)</option>
+                            <option value="pronouns">Pronombres Posesivos (Whose/Whom)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="generateCustomQuizWithGemini()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 px-4 rounded-lg text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-gear"></i> Generar Nueva Pregunta por IA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Loading Indicator -->
+                <div id="ai-loading" class="hidden p-12 text-center space-y-4">
+                    <div class="inline-block animate-spin w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full"></div>
+                    <p class="text-xs text-slate-400">Gemini está creando tu ejercicio de relativo optimizado...</p>
+                </div>
+
+                <!-- Dynamic question display zone -->
+                <div id="ai-question-container" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <span class="text-xs font-bold text-purple-400 uppercase tracking-wider" id="ai-q-type">Reto Relativo</span>
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded" id="ai-q-difficulty">Medio</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <p class="text-sm font-semibold text-slate-100" id="ai-q-text">Usa el menú de arriba para generar tu primer reto por Inteligencia Artificial.</p>
+                        
+                        <!-- Options block (Multiple choice) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="ai-options-container">
+                            <!-- Populated on live trigger -->
+                        </div>
+                    </div>
+
+                    <!-- AI Feedback banner -->
+                    <div id="ai-feedback" class="hidden p-4 rounded-xl border text-xs"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 6: Examen Evaluativo -->
+        <section id="tab-evaluacion" class="hidden space-y-6">
+            <div id="exam-welcome-card" class="bg-slate-950/50 border border-slate-800 rounded-2xl p-8 text-center max-w-2xl mx-auto space-y-6">
+                <i class="fa-solid fa-stopwatch text-red-500 text-5xl"></i>
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-2">Simulador de Examen del Tema 4A</h3>
+                    <p class="text-xs text-slate-400">10 preguntas aleatorias de selección de pronombres relativos, omisiones y estructuras con comas. ¿Tienes lo necesario para sacar un sobresaliente?</p>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-xs max-w-md mx-auto">
+                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                        <span class="block text-slate-500 text-[10px]">PREGUNTAS</span>
+                        <strong class="text-white text-base">10</strong>
+                    </div>
+                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                        <span class="block text-slate-500 text-[10px]">TIEMPO LÍMITE</span>
+                        <strong class="text-white text-base">5:00</strong>
+                    </div>
+                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                        <span class="block text-slate-500 text-[10px]">MIN. PARA APROBAR</span>
+                        <strong class="text-emerald-400 text-base">70%</strong>
+                    </div>
+                </div>
+                <button onclick="startFinalExam()" class="bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-8 rounded-xl text-sm transition-all shadow-lg shadow-red-600/20">
+                    Comenzar Examen
+                </button>
+            </div>
+
+            <!-- Quiz Dynamic Panel -->
+            <div id="exam-panel" class="hidden bg-slate-950/50 border border-slate-800 rounded-2xl p-6 space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="text-xs font-semibold text-slate-400">Pregunta <span id="exam-current-index">1</span> de 10</span>
+                    <div class="flex items-center gap-2 text-red-400 font-bold text-sm bg-red-500/10 border border-red-500/20 py-1 px-3 rounded-lg">
+                        <i class="fa-regular fa-clock"></i> <span id="exam-timer">05:00</span>
+                    </div>
+                </div>
+
+                <!-- Progress Pill -->
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                    <div id="exam-progress-bar" class="bg-red-500 h-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Exam Content block -->
+                <div class="space-y-4">
+                    <p class="text-base font-bold text-white" id="exam-question-text">Loading...</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="exam-options">
+                        <!-- Options generated dynamically -->
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                    <button onclick="prevExamQuestion()" id="exam-prev-btn" class="bg-slate-850 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-semibold py-2 px-4 rounded-xl transition-all disabled:opacity-50">
+                        Anterior
+                    </button>
+                    <button onclick="nextExamQuestion()" id="exam-next-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold py-2 px-5 rounded-xl transition-all">
+                        Siguiente
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Score Screen -->
+            <div id="exam-results-screen" class="hidden bg-slate-950/50 border border-slate-800 rounded-2xl p-8 max-w-xl mx-auto text-center space-y-6">
+                <div class="inline-block p-4 rounded-full" id="exam-badge-container">
+                    <i class="fa-solid fa-trophy text-5xl text-amber-400"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-white">Resultados de tu Evaluación</h3>
+                    <p class="text-xs text-slate-400 mt-1">Has finalizado el examen simulador de cláusulas de relativo.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 max-w-xs mx-auto">
+                    <div class="bg-slate-900 p-4 border border-slate-800 rounded-xl">
+                        <span class="block text-slate-500 text-[10px]">PUNTUACIÓN</span>
+                        <strong class="text-white text-2xl" id="exam-final-score">0 / 10</strong>
+                    </div>
+                    <div class="bg-slate-900 p-4 border border-slate-800 rounded-xl">
+                        <span class="block text-slate-500 text-[10px]">APROBADO</span>
+                        <strong class="text-2xl" id="exam-pass-status">Sí</strong>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <button onclick="resetExam()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-2.5 px-6 rounded-xl transition-all">
+                        Reintentar Examen
+                    </button>
+                    <button onclick="switchTab('teoria')" class="text-slate-400 hover:text-white text-xs py-2">
+                        Volver a Repasar Teoría
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sticky banner for feedback messages -->
+    <div id="sticky-feedback" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl shadow-2xl flex items-center gap-3">
+            <div id="sticky-icon-bg" class="w-8 h-8 rounded-lg flex items-center justify-center text-white">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="sticky-title" class="font-bold text-xs text-white">¡Operación realizada!</p>
+                <p id="sticky-desc" class="text-[11px] text-slate-400">Has ganado +15 de experiencia.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // --- Global Application States ---
+    const APP_STATE = {
+        currentTab: 'teoria',
+        userXP: 0,
+        completedTopics: {
+            teoria: false,
+            chuleta: false,
+            practicaLibro: false,
+            evaluacion: false
+        },
+        // Database of perfect solutions for Page 2 exercise
+        bookSolutions: {
+            'blank-1': 'which', 'type-1': 'ND',
+            'blank-2': 'who', 'type-2': 'D',
+            'blank-3': 'which/that', 'type-3': 'D', // accepting either or both formatted
+            'blank-4': 'which', 'type-4': 'ND',
+            'blank-5': 'where',
+            'blank-6': 'when', 'type-6': 'D',
+            'blank-7': 'where',
+            'blank-8': 'which', 'type-8': 'ND',
+            'blank-9': 'when',
+            'blank-10': 'who', 'type-10': 'D',
+            'blank-11': 'whose', 'type-11': 'ND',
+            'blank-12': 'where', 'type-12': 'D',
+            'blank-13': 'which', 'type-13': 'ND',
+            'blank-14': 'when',
+            'blank-15': 'which/that', 'type-15': 'D', // accept either
+            'omitted-a': 'which/that',
+            'omitted-b': 'which/that',
+            'omitted-c': 'which/that'
+        },
+        sandbox: {
+            clauseType: 'D',
+            context: 'person-as-subject'
+        },
+        exam: {
+            questions: [
+                {
+                    text: "The lady _______ you talked about is an IAS officer.",
+                    options: ["whom", "whose", "which", "where"],
+                    correct: 0,
+                    explanation: "Usa 'whom' porque actúa como objeto directo de la acción de hablar."
+                },
+                {
+                    text: "I know the exact place _______ you live.",
+                    options: ["when", "where", "which", "whose"],
+                    correct: 1,
+                    explanation: "Se refiere a una localización o lugar, por lo tanto usamos 'where'."
+                },
+                {
+                    text: "This is my friend, _______ dress I am wearing tonight.",
+                    options: ["who", "whom", "whose", "which"],
+                    correct: 2,
+                    explanation: "Indica posesión (el vestido de mi amiga), por lo que usamos 'whose'."
+                },
+                {
+                    text: "Modern phones _______ are becoming cheaper, can do almost anything. (Se requiere comas en la frase)",
+                    options: ["who", "which", "that", "where"],
+                    correct: 1,
+                    explanation: "Es una cláusula No Definitoria que añade información de relleno. Al llevar comas, nunca podemos usar 'that', debe ser 'which'."
+                },
+                {
+                    text: "Peter is the man _______ works with me.",
+                    options: ["who", "which", "whose", "where"],
+                    correct: 0,
+                    explanation: "Se refiere a una persona que actúa como sujeto del verbo 'works'."
+                },
+                {
+                    text: "¿Se puede omitir el pronombre en: 'The book [which] I read last week was amazing!'?",
+                    options: ["Sí, porque actúa como objeto de la frase.", "No, porque actúa como sujeto.", "No, porque es una cláusula No Definitoria.", "Sí, siempre se puede en cualquier frase."],
+                    correct: 0,
+                    explanation: "Sí se puede omitir porque 'I' es el sujeto que lee, y el libro es el objeto directo. Regla de Pronombre + Sujeto."
+                },
+                {
+                    text: "Yayoi Kusama is a famous Japanese artist, _______ work is known worldwide.",
+                    options: ["whose", "whom", "who", "which"],
+                    correct: 0,
+                    explanation: "Usa 'whose' para indicar que la obra pertenece a Yayoi Kusama."
+                },
+                {
+                    text: "I don't know the reason _______ you have insulted him.",
+                    options: ["what", "why", "where", "when"],
+                    correct: 1,
+                    explanation: "'Why' se utiliza para expresar la razón o justificación (the reason why)."
+                },
+                {
+                    text: "The vase _______ was on my desk was ancient.",
+                    options: ["whom", "whose", "where", "that"],
+                    correct: 3,
+                    explanation: "Cláusula definitoria sobre una cosa (el florero), por lo que podemos usar 'that' o 'which'."
+                },
+                {
+                    text: "¿Se puede omitir el pronombre en: 'Peter is the man who works with me'?",
+                    options: ["No, porque el pronombre actúa como sujeto del segundo verbo.", "Sí, se puede omitir libremente.", "Sí, porque es una persona.", "No, porque lleva comas."],
+                    correct: 0,
+                    explanation: "No se puede omitir porque no hay otro sujeto después del pronombre (sigue el verbo 'works'). El pronombre actúa como sujeto directo."
+                }
+            ],
+            currentIndex: 0,
+            answers: Array(10).fill(null),
+            timerInterval: null,
+            secondsLeft: 300
+        },
+        aiActiveQuestion: null
+    };
+
+    // --- Tab Switcher Logic ---
+    function switchTab(tabId) {
+        // Hide all tabs
+        document.getElementById('tab-teoria').classList.add('hidden');
+        document.getElementById('tab-chuleta').classList.add('hidden');
+        document.getElementById('tab-visualizador').classList.add('hidden');
+        document.getElementById('tab-practica-libro').classList.add('hidden');
+        document.getElementById('tab-generador-ia').classList.add('hidden');
+        document.getElementById('tab-evaluacion').classList.add('hidden');
+
+        // Show active tab
+        document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+        // Update active navigation buttons state
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.className = "tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-100";
+        });
+        document.getElementById(`btn-${tabId}`).className = "tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all bg-indigo-600 text-white";
+
+        // Update Title & Subtitles Dynamically
+        const titleEl = document.getElementById('active-tab-title');
+        const subtitleEl = document.getElementById('active-tab-subtitle');
+
+        if (tabId === 'teoria') {
+            titleEl.textContent = "Explicación & Teoría";
+            subtitleEl.textContent = "Aprende los fundamentos y diferencias clave del tema 4A.";
+        } else if (tabId === 'chuleta') {
+            titleEl.textContent = "La Chuleta Inteligente";
+            subtitleEl.textContent = "Resumen ultra rápido de pronombres, traducciones y reglas clave.";
+            rewardXPOnce('chuleta', 10);
+        } else if (tabId === 'visualizador') {
+            titleEl.textContent = "Sandbox Interactivo";
+            subtitleEl.textContent = "Observa en tiempo real cómo interactúan los pronombres, las comas y las reglas de omisión.";
+            updateSandbox();
+        } else if (tabId === 'practica-libro') {
+            titleEl.textContent = "Libro de Ejercicios Pág 22";
+            subtitleEl.textContent = "Ejercicios resueltos interactivos del libro con verificación instantánea.";
+        } else if (tabId === 'generador-ia') {
+            titleEl.textContent = "Generador por IA";
+            subtitleEl.textContent = "Crea tests personalizados con retroalimentación explicada por Google Gemini.";
+        } else if (tabId === 'evaluacion') {
+            titleEl.textContent = "Examen del Tema";
+            subtitleEl.textContent = "Mide tus conocimientos antes del examen real.";
+        }
+
+        APP_STATE.currentTab = tabId;
+        updateProgressBar();
+    }
+
+    // --- Dynamic User Progress Tracker ---
+    function rewardXPOnce(topicKey, amount) {
+        if (!APP_STATE.completedTopics[topicKey]) {
+            APP_STATE.completedTopics[topicKey] = true;
+            APP_STATE.userXP += amount;
+            document.getElementById('user-xp').textContent = APP_STATE.userXP;
+            showStickyMessage("¡XP ganados!", `+${amount} XP por explorar esta sección.`, "bg-emerald-600");
+            updateProgressBar();
+        }
+    }
+
+    function updateProgressBar() {
+        let completedCount = 0;
+        const total = Object.keys(APP_STATE.completedTopics).length;
+        for (const k in APP_STATE.completedTopics) {
+            if (APP_STATE.completedTopics[k]) completedCount++;
+        }
+        const pct = Math.round((completedCount / total) * 100);
+        document.getElementById('progress-percentage').textContent = `${pct}%`;
+        document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+    }
+
+    function showStickyMessage(title, desc, colorClass = "bg-indigo-600") {
+        const banner = document.getElementById('sticky-feedback');
+        const iconBg = document.getElementById('sticky-icon-bg');
+        const titleEl = document.getElementById('sticky-title');
+        const descEl = document.getElementById('sticky-desc');
+
+        iconBg.className = `w-8 h-8 rounded-lg flex items-center justify-center text-white ${colorClass}`;
+        titleEl.textContent = title;
+        descEl.textContent = desc;
+
+        banner.classList.remove('translate-y-24', 'opacity-0');
+        banner.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            banner.classList.add('translate-y-24', 'opacity-0');
+            banner.classList.remove('translate-y-0', 'opacity-100');
+        }, 4000);
+    }
+
+    // --- STREAMING_CHUNK: Setting up visualizer / sandbox controls... ---
+    // --- Sandbox Engine & Clause Generator ---
+    function setSandboxClause(type) {
+        APP_STATE.sandbox.clauseType = type;
+        const btnD = document.getElementById('sb-clause-D');
+        const btnND = document.getElementById('sb-clause-ND');
+
+        if (type === 'D') {
+            btnD.className = "bg-indigo-600 text-white border border-indigo-500 rounded-lg p-3 text-xs font-semibold text-center hover:bg-indigo-500 transition-all";
+            btnND.className = "bg-slate-800 text-slate-300 border border-slate-700 rounded-lg p-3 text-xs font-semibold text-center hover:bg-slate-700 transition-all";
+        } else {
+            btnND.className = "bg-purple-600 text-white border border-purple-500 rounded-lg p-3 text-xs font-semibold text-center hover:bg-purple-500 transition-all";
+            btnD.className = "bg-slate-800 text-slate-300 border border-slate-700 rounded-lg p-3 text-xs font-semibold text-center hover:bg-slate-700 transition-all";
+        }
+        updateSandbox();
+    }
+
+    function updateSandbox() {
+        const context = document.getElementById('sb-context-select').value;
+        const clauseType = APP_STATE.sandbox.clauseType;
+
+        const p1 = document.getElementById('sb-part1');
+        const comma1 = document.getElementById('sb-comma1');
+        const pron = document.getElementById('sb-pronoun');
+        const p2 = document.getElementById('sb-part2');
+        const comma2 = document.getElementById('sb-comma2');
+        const p3 = document.getElementById('sb-part3');
+
+        // Rules text
+        const ruleCommaText = document.getElementById('sb-rule-comma-text');
+        const ruleOmitText = document.getElementById('sb-rule-omit-text');
+
+        // Adjust commas visibility based on D vs ND
+        if (clauseType === 'ND') {
+            comma1.classList.remove('hidden');
+            comma2.classList.remove('hidden');
+            ruleCommaText.innerHTML = "<strong>Sí lleva comas.</strong> Al ser No Definitoria (Non-Defining), la información encerrada es de carácter secundario y no afecta al núcleo de la frase.";
+            document.getElementById('sb-rule-comma-icon').className = "p-1 rounded bg-purple-500/20 text-purple-400 mt-0.5";
+        } else {
+            comma1.classList.add('hidden');
+            comma2.classList.add('hidden');
+            ruleCommaText.innerHTML = "<strong>No lleva comas.</strong> Las cláusulas Definitorias (Defining) identifican exactamente de qué objeto o persona hablamos. No admiten comas.";
+            document.getElementById('sb-rule-comma-icon').className = "p-1 rounded bg-indigo-500/20 text-indigo-400 mt-0.5";
+        }
+
+        // Sentence scenarios builder
+        if (context === 'person-as-subject') {
+            p1.textContent = "The student";
+            pron.textContent = (clauseType === 'D') ? "who / that" : "who";
+            p2.textContent = "works in the lab with me";
+            p3.textContent = "received a scholarship.";
+
+            ruleOmitText.innerHTML = "<strong>NO se puede omitir</strong> porque actúa como sujeto del segundo verbo (<em>works</em>). Además, si fuese No Definitoria nunca admitiría omisiones.";
+            document.getElementById('sb-rule-omit-icon').className = "p-1 rounded bg-red-500/20 text-red-400 mt-0.5";
+        } 
+        else if (context === 'person-as-object') {
+            p1.textContent = "The student";
+            pron.textContent = (clauseType === 'D') ? "who / whom / that" : "who / whom";
+            p2.textContent = "you met yesterday";
+            p3.textContent = "has called me back.";
+
+            if (clauseType === 'D') {
+                ruleOmitText.innerHTML = "<strong>SÍ se puede omitir.</strong> El pronombre es el objeto del verbo (<em>you</em> es el sujeto real de la acción de conocer), por lo que en el inglés hablado es común omitirlo.";
+                document.getElementById('sb-rule-omit-icon').className = "p-1 rounded bg-emerald-500/20 text-emerald-400 mt-0.5";
+            } else {
+                ruleOmitText.innerHTML = "<strong>NO se puede omitir.</strong> Aunque sea objeto, la cláusula es No Definitoria (ND), y las reglas de ND prohíben estrictamente omitir pronombres.";
+                document.getElementById('sb-rule-omit-icon').className = "p-1 rounded bg-red-500/20 text-red-400 mt-0.5";
+            }
+        } 
+        else if (context === 'thing-as-subject') {
+            p1.textContent = "The camera software";
+            pron.textContent = (clauseType === 'D') ? "which / that" : "which";
+            p2.textContent = "senses the room temperature";
+            p3.textContent = "is state-of-the-art.";
+
+            ruleOmitText.innerHTML = "<strong>NO se puede omitir</strong> porque actúa como sujeto directo de la acción de medir (<em>senses</em>). No hay otro sujeto que realice la acción.";
+            document.getElementById('sb-rule-omit-icon').className = "p-1 rounded bg-red-500/20 text-red-400 mt-0.5";
+        } 
+        else if (context === 'thing-as-object') {
+            p1.textContent = "The unique artwork";
+            pron.textContent = (clauseType === 'D') ? "which / that" : "which";
+            p2.textContent = "we visited last month";
+            p3.textContent = "has closed down.";
+
+            if (clauseType === 'D') {
+                ruleOmitText.innerHTML = "<strong>SÍ se puede omitir.</strong> Es el objeto del verbo (<em>we</em> es el sujeto que visita). Puedes omitirlo y decir 'The artwork we visited...'.";
+                document.getElementById('sb-rule-omit-icon').className = "p-1 rounded bg-emerald-500/20 text-emerald-400 mt-0.5";
+            } else {
+                ruleOmitText.innerHTML = "<strong>NO se puede omitir.</strong> Las cláusulas No Definitorias (ND) jamás permiten la omisión del pronombre, aun siendo el objeto.";
+                document.getElementById('sb-rule-omit-icon').className = "p-1 rounded bg-red-500/20 text-red-400 mt-0.5";
+            }
+        } 
+        else if (context === 'possession') {
+            p1.textContent = "My best friend";
+            pron.textContent = "whose";
+            p2.textContent = "car was stolen";
+            p3.textContent = "is still shocked.";
+
+            ruleOmitText.innerHTML = "<strong>NO se puede omitir</strong> jamás. Indica pertenencia o posesión del coche ('cuyo coche') y es gramaticalmente obligatorio.";
+            document.getElementById('sb-rule-omit-icon').className = "p-1 rounded bg-red-500/20 text-red-400 mt-0.5";
+        }
+    }
+
+    // --- Copy Cheat sheet helper ---
+    function copyCheatSheet() {
+        const text = `CHUETA DE ESTUDIO - CLÁUSULAS DE RELATIVO\n\n` +
+            `Who -> Personas (Sujeto). Ex: Police know who stole the necklace.\n` +
+            `Which -> Cosas / Animales. Ex: He bought it, which is his favorite.\n` +
+            `That -> Personas o cosas (Solo en Defining). Ex: The vase that was on my desk.\n` +
+            `Whose -> Posesión ('cuyo'). Ex: My friend whose dress I wear.\n` +
+            `Where -> Lugares. Ex: I know where you live.\n` +
+            `When -> Tiempo. Ex: I don't know when he'll return.\n` +
+            `Why -> Razón. Ex: The reason why you insulted him.\n` +
+            `Whom -> Personas (Objeto). Ex: The lady whom I talked about.\n\n` +
+            `REGLAS CRÍTICAS:\n` +
+            `1. Defining Clauses: NO llevan comas. Puedes usar 'that'. Se puede omitir el pronombre si actúa de objeto.\n` +
+            `2. Non-Defining: SIEMPRE llevan comas. NUNCA se usa 'that' ni se pueden omitir los pronombres.`;
+        
+        // Classic executable copy for maximum security inside sandboxed frames
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+
+        showStickyMessage("¡Copiado!", "La chuleta ya está en tu portapapeles.", "bg-indigo-600");
+    }
+
+    // --- STREAMING_CHUNK: Validating Page 2 exercises... ---
+    // --- Page 2 Exercises Evaluator ---
+    function revealAllSolutions() {
+        for (const inputId in APP_STATE.bookSolutions) {
+            const val = APP_STATE.bookSolutions[inputId];
+            const el = document.getElementById(inputId);
+            if (el) {
+                el.value = val;
+                el.className = el.tagName === "INPUT" 
+                    ? "w-24 bg-indigo-950/40 border border-indigo-500 text-center text-indigo-400 font-bold rounded p-1 text-xs focus:outline-none"
+                    : "text-[9px] bg-indigo-950/40 text-indigo-400 border border-indigo-500 rounded px-1 py-0.5";
+            }
+        }
+        showStickyMessage("Soluciones Mostradas", "Las respuestas perfectas se han introducido.", "bg-amber-600");
+    }
+
+    function resetBookExercise() {
+        for (const inputId in APP_STATE.bookSolutions) {
+            const el = document.getElementById(inputId);
+            if (el) {
+                el.value = "";
+                el.className = el.tagName === "INPUT" 
+                    ? "w-24 bg-slate-900 border border-slate-700 text-center text-emerald-400 font-bold rounded p-1 text-xs focus:ring-1 focus:ring-indigo-500 focus:outline-none"
+                    : "text-[9px] bg-slate-950 text-slate-400 border border-slate-800 rounded px-1 py-0.5";
+            }
+        }
+        showStickyMessage("Ejercicio Reiniciado", "Completa las respuestas de nuevo.");
+    }
+
+    function evaluateBookExercises() {
+        let correctCount = 0;
+        let totalQuestions = Object.keys(APP_STATE.bookSolutions).length;
+
+        for (const inputId in APP_STATE.bookSolutions) {
+            const correctValue = APP_STATE.bookSolutions[inputId].toLowerCase().replace(/\s+/g, '');
+            const el = document.getElementById(inputId);
+            if (el) {
+                const userValue = el.value.toLowerCase().trim().replace(/\s+/g, '');
+                
+                // Allow matches like "which/that" or individual correct answers for those blanks
+                let isMatch = (userValue === correctValue);
+                if (correctValue.includes('/')) {
+                    const alternatives = correctValue.split('/');
+                    if (alternatives.includes(userValue) || userValue === correctValue) {
+                        isMatch = true;
+                    }
+                }
+
+                if (isMatch) {
+                    correctCount++;
+                    el.className = el.tagName === "INPUT" 
+                        ? "w-24 bg-emerald-950/40 border border-emerald-500 text-center text-emerald-400 font-bold rounded p-1 text-xs"
+                        : "text-[9px] bg-emerald-950/40 text-emerald-400 border border-emerald-500 rounded px-1 py-0.5";
+                } else {
+                    el.className = el.tagName === "INPUT" 
+                        ? "w-24 bg-red-950/40 border border-red-500 text-center text-red-400 font-bold rounded p-1 text-xs animate-pulse"
+                        : "text-[9px] bg-red-950/40 text-red-400 border border-red-500 rounded px-1 py-0.5";
+                }
+            }
+        }
+
+        const scorePercentage = Math.round((correctCount / totalQuestions) * 100);
+        
+        if (scorePercentage === 100) {
+            rewardXPOnce('practicaLibro', 30);
+            showStickyMessage("¡Perfecto!", "¡Has sacado un 100% en el ejercicio del libro! +30 XP", "bg-emerald-600");
+        } else {
+            showStickyMessage("Evaluación Completada", `Has acertado ${correctCount} de ${totalQuestions} (${scorePercentage}%). Repasa los rojos.`, scorePercentage >= 70 ? "bg-amber-600" : "bg-red-600");
+        }
+    }
+
+    // --- STREAMING_CHUNK: Integrating Gemini Live API generation logic... ---
+    // --- Google Gemini Generation Engine ---
+    async function generateCustomQuizWithGemini() {
+        const difficulty = document.getElementById('ai-difficulty').value;
+        const focus = document.getElementById('ai-focus').value;
+
+        const loader = document.getElementById('ai-loading');
+        const container = document.getElementById('ai-question-container');
+        const optionsContainer = document.getElementById('ai-options-container');
+        const qFeedback = document.getElementById('ai-feedback');
+
+        loader.classList.remove('hidden');
+        container.classList.add('hidden');
+        qFeedback.classList.add('hidden');
+
+        // Structured JSON instructions for Gemini
+        const systemPrompt = `You are an expert English grammar tutor preparing exercises about "Relative Clauses" (defining and non-defining) for Spanish speaking B2 level students.
+Return a structured JSON object containing EXACTLY one relative clause test question with 4 options.
+The JSON must follow this precise schema:
+{
+    "question": "string - the question text containing a blank line, e.g. 'The man _____ works in the library is my uncle.'",
+    "difficulty": "string - Easy, Medium or Hard",
+    "options": ["array of 4 strings representing pronoun choices"],
+    "correctIndex": 0, 1, 2 or 3 (index of the correct answer),
+    "explanation": "string - a friendly explanation in Spanish detailing why that choice is correct, why commas are used or why omission is possible/impossible."
+}`;
+
+        const userPrompt = `Generate one single multiple-choice question on relative clauses.
+Difficulty requested: ${difficulty}.
+Specific focus theme: ${focus === 'all' ? 'mixed relative pronouns & defining/non-defining grammar rules' : focus}.`;
+
+        const apiKey = ""; // Canvas dynamically injects API keys in empty strings at runtime
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+            generationConfig: {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: "OBJECT",
+                    properties: {
+                        question: { type: "STRING" },
+                        difficulty: { type: "STRING" },
+                        options: {
+                            type: "ARRAY",
+                            items: { type: "STRING" }
+                        },
+                        correctIndex: { type: "INTEGER" },
+                        explanation: { type: "STRING" }
+                    },
+                    required: ["question", "difficulty", "options", "correctIndex", "explanation"]
+                }
+            },
+            systemInstruction: {
+                parts: [{ text: systemPrompt }]
+            }
+        };
+
+        // Network Fetch with Exponential Backoff
+        let delay = 1000;
+        let success = false;
+        let responseJson = null;
+
+        for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                        responseJson = JSON.parse(result.candidates[0].content.parts[0].text);
+                        success = true;
+                        break;
+                    }
+                }
+            } catch (err) {
+                // Ignore errors for silent backoff
+            }
+            await new Promise(resolve => setTimeout(resolve, delay));
+            delay *= 2;
+        }
+
+        loader.classList.add('hidden');
+
+        if (success && responseJson) {
+            APP_STATE.aiActiveQuestion = responseJson;
+            container.classList.remove('hidden');
+
+            // Render details
+            document.getElementById('ai-q-type').textContent = `Foco: ${focus === 'all' ? 'General' : focus}`;
+            document.getElementById('ai-q-difficulty').textContent = responseJson.difficulty;
+            document.getElementById('ai-q-text').textContent = responseJson.question;
+
+            // Generate button actions
+            optionsContainer.innerHTML = '';
+            responseJson.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-slate-800 hover:bg-slate-750 text-slate-100 p-3 rounded-lg border border-slate-700 text-xs transition-all flex items-center justify-between";
+                btn.innerHTML = `<span>${opt}</span> <i class="fa-regular fa-circle text-slate-500 text-sm"></i>`;
+                btn.onclick = () => checkAiAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        } else {
+            showStickyMessage("Error al Generar", "Hubo un contratiempo con el servidor de IA. Inténtalo de nuevo.", "bg-red-600");
+        }
+    }
+
+    function checkAiAnswer(userIndex, clickedButton) {
+        if (!APP_STATE.aiActiveQuestion) return;
+
+        const correctIdx = APP_STATE.aiActiveQuestion.correctIndex;
+        const feedbackBlock = document.getElementById('ai-feedback');
+        feedbackBlock.classList.remove('hidden');
+
+        const optionButtons = document.getElementById('ai-options-container').children;
+
+        // Visual answers mapping
+        for (let i = 0; i < optionButtons.length; i++) {
+            optionButtons[i].disabled = true; // prevent multiple clicks
+            if (i === correctIdx) {
+                optionButtons[i].className = "w-full text-left bg-emerald-950/40 border border-emerald-500 text-emerald-400 p-3 rounded-lg text-xs flex items-center justify-between";
+                optionButtons[i].querySelector('i').className = "fa-solid fa-circle-check text-emerald-500 text-sm";
+            } else if (i === userIndex) {
+                optionButtons[i].className = "w-full text-left bg-red-950/40 border border-red-500 text-red-400 p-3 rounded-lg text-xs flex items-center justify-between";
+                optionButtons[i].querySelector('i').className = "fa-solid fa-circle-xmark text-red-500 text-sm";
+            }
+        }
+
+        if (userIndex === correctIdx) {
+            feedbackBlock.className = "p-4 rounded-xl border border-emerald-500 bg-emerald-950/20 text-emerald-300 text-xs mt-4";
+            feedbackBlock.innerHTML = `<strong>¡Correcto!</strong> ${APP_STATE.aiActiveQuestion.explanation}`;
+            APP_STATE.userXP += 15;
+            document.getElementById('user-xp').textContent = APP_STATE.userXP;
+        } else {
+            feedbackBlock.className = "p-4 rounded-xl border border-red-500 bg-red-950/20 text-red-300 text-xs mt-4";
+            feedbackBlock.innerHTML = `<strong>Incorrecto.</strong> ${APP_STATE.aiActiveQuestion.explanation}`;
+        }
+    }
+
+    // --- STREAMING_CHUNK: Setting up exam logic & timers... ---
+    // --- Evaluative Exam Simulator Engine ---
+    function startFinalExam() {
+        document.getElementById('exam-welcome-card').classList.add('hidden');
+        document.getElementById('exam-panel').classList.remove('hidden');
+        document.getElementById('exam-results-screen').classList.add('hidden');
+
+        APP_STATE.exam.currentIndex = 0;
+        APP_STATE.exam.answers = Array(10).fill(null);
+        APP_STATE.exam.secondsLeft = 300;
+
+        renderExamQuestion();
+        startExamTimer();
+    }
+
+    function startExamTimer() {
+        clearInterval(APP_STATE.exam.timerInterval);
+        APP_STATE.exam.timerInterval = setInterval(() => {
+            APP_STATE.exam.secondsLeft--;
+            if (APP_STATE.exam.secondsLeft <= 0) {
+                clearInterval(APP_STATE.exam.timerInterval);
+                finishExam();
+            } else {
+                const mins = Math.floor(APP_STATE.exam.secondsLeft / 60);
+                const secs = APP_STATE.exam.secondsLeft % 60;
+                document.getElementById('exam-timer').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+        }, 1000);
+    }
+
+    function renderExamQuestion() {
+        const index = APP_STATE.exam.currentIndex;
+        const questionObj = APP_STATE.exam.questions[index];
+
+        document.getElementById('exam-current-index').textContent = index + 1;
+        document.getElementById('exam-question-text').textContent = questionObj.text;
+        
+        // Progress bar
+        document.getElementById('exam-progress-bar').style.width = `${(index + 1) * 10}%`;
+
+        const optionsContainer = document.getElementById('exam-options');
+        optionsContainer.innerHTML = '';
+
+        questionObj.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            const isSelected = APP_STATE.exam.answers[index] === idx;
+            
+            btn.className = isSelected
+                ? "w-full text-left bg-indigo-600 text-white p-3.5 rounded-lg border border-indigo-500 text-xs transition-all flex items-center justify-between font-semibold"
+                : "w-full text-left bg-slate-900 hover:bg-slate-800 text-slate-200 p-3.5 rounded-lg border border-slate-700 text-xs transition-all flex items-center justify-between";
+            
+            btn.innerHTML = `<span>${opt}</span> <i class="${isSelected ? 'fa-solid fa-circle-dot text-white' : 'fa-regular fa-circle text-slate-500'} text-sm"></i>`;
+            btn.onclick = () => selectExamOption(idx);
+            optionsContainer.appendChild(btn);
+        });
+
+        // Prev/Next buttons management
+        document.getElementById('exam-prev-btn').disabled = (index === 0);
+        document.getElementById('exam-next-btn').textContent = (index === 9) ? "Finalizar Examen" : "Siguiente";
+    }
+
+    function selectExamOption(optionIdx) {
+        const index = APP_STATE.exam.currentIndex;
+        APP_STATE.exam.answers[index] = optionIdx;
+        renderExamQuestion();
+    }
+
+    function prevExamQuestion() {
+        if (APP_STATE.exam.currentIndex > 0) {
+            APP_STATE.exam.currentIndex--;
+            renderExamQuestion();
+        }
+    }
+
+    function nextExamQuestion() {
+        if (APP_STATE.exam.currentIndex < 9) {
+            APP_STATE.exam.currentIndex++;
+            renderExamQuestion();
+        } else {
+            finishExam();
+        }
+    }
+
+    function finishExam() {
+        clearInterval(APP_STATE.exam.timerInterval);
+        document.getElementById('exam-panel').classList.add('hidden');
+        document.getElementById('exam-results-screen').classList.remove('hidden');
+
+        // Scoring math
+        let correctAnswersCount = 0;
+        APP_STATE.exam.questions.forEach((q, idx) => {
+            if (APP_STATE.exam.answers[idx] === q.correct) {
+                correctAnswersCount++;
+            }
+        });
+
+        const scorePct = correctAnswersCount * 10;
+        document.getElementById('exam-final-score').textContent = `${correctAnswersCount} / 10`;
+
+        const statusEl = document.getElementById('exam-pass-status');
+        const badgeContainer = document.getElementById('exam-badge-container');
+
+        if (scorePct >= 70) {
+            statusEl.textContent = "¡Aprobado!";
+            statusEl.className = "text-2xl text-emerald-400 font-bold";
+            badgeContainer.className = "inline-block p-4 rounded-full bg-emerald-500/20 text-emerald-400";
+            rewardXPOnce('evaluacion', 50);
+        } else {
+            statusEl.textContent = "Reprobado";
+            statusEl.className = "text-2xl text-red-500 font-bold";
+            badgeContainer.className = "inline-block p-4 rounded-full bg-red-500/20 text-red-400";
+        }
+    }
+
+    function resetExam() {
+        document.getElementById('exam-results-screen').classList.add('hidden');
+        document.getElementById('exam-welcome-card').classList.remove('hidden');
+    }
+
+    // --- Onload initialization trigger ---
+    window.onload = function() {
+        switchTab('teoria');
+        updateProgressBar();
+    }
+</script>
+</body>
+</html>
